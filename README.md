@@ -2,7 +2,9 @@
 
 **English** | [Français](#français)
 
-**DeM** (*Disenchant & More*) is a small World of Warcraft **Forever** addon: hover an item in your bags and press a key to use your **class spell** on it — **Scroll Comprehension** (*Compréhension de parchemin*) for mages, **Pick Lock** (*Crochetage*) for rogues — or to **Disenchant** (*Désenchanter*) it.
+**DeM** (*Disenchant & More*) is a small World of Warcraft **Forever** addon: hover an item in your bags and press a key to use your **class spell** on it — **Comprehend Scroll** for mages, **Pick Lock** for rogues — or to **Disenchant** it.
+
+Works with English and French game clients.
 
 ## Why?
 
@@ -27,13 +29,13 @@ DeM avoids all of this: no macro, no action bar. Each spell has **its own key bi
 Bind the two actions, either:
 
 - **In the menu:** `Esc` → *Options* → *Keybindings* → *Add-ons*:
-  - the first action is your class spell: *Compréhension de parchemin sur l'objet survolé* on a mage, *Crochetage sur l'objet survolé* on a rogue
-  - *Désenchanter sur l'objet survolé*
+  - the first action is your class spell: *Comprehend Scroll on hovered item* on a mage, *Pick Lock on hovered item* on a rogue
+  - *Disenchant on hovered item*
 - **Or with a command:**
   ```
   /dem bind KEY1 KEY2
   ```
-  `KEY1` casts your class spell (Scroll Comprehension or Pick Lock), `KEY2` casts Disenchant. Example for a mouse button sending Numpad 0 (and Insert with Shift):
+  `KEY1` casts your class spell (Comprehend Scroll or Pick Lock), `KEY2` casts Disenchant. Example for a mouse button sending Numpad 0 (and Insert with Shift):
   ```
   /dem bind NUMPAD0 INSERT
   ```
@@ -50,16 +52,19 @@ Hover an item in your bags (default bags, ElvUI bags…) and press the key. Out 
 
 ## Changing the spells
 
-The spells are defined at the top of `DeM.lua`:
+DeM picks the spell names from your game language. They are defined at the top of `DeM.lua`:
 
 ```lua
-local SPELLS = {
-    { MAGE = "Compréhension de parchemin", ROGUE = "Crochetage" },
-    "Désenchanter",
+local SPELLS_BY_LOCALE = {
+    enUS = {
+        { MAGE = "Comprehend Scroll", ROGUE = "Pick Lock" },
+        "Disenchant",
+    },
+    frFR = { ... },
 }
 ```
 
-Use the spell names of your client language. Each line gets its own key binding. A line can be a single spell, or a list of spells by class (`MAGE`, `ROGUE`, `PRIEST`…).
+Each line gets its own key binding. A line can be a single spell, or a list of spells by class (`MAGE`, `ROGUE`, `PRIEST`…). Playing in another language? Add a block for it (for example `deDE`) with the spell names of your client; until then, DeM uses the English names.
 
 ## Commands
 
@@ -125,13 +130,16 @@ Survolez un objet dans vos sacs (sacs par défaut, sacs ElvUI…) et appuyez sur
 Les sorts sont définis en haut de `DeM.lua` :
 
 ```lua
-local SPELLS = {
-    { MAGE = "Compréhension de parchemin", ROGUE = "Crochetage" },
-    "Désenchanter",
+local SPELLS_BY_LOCALE = {
+    enUS = { ... },
+    frFR = {
+        { MAGE = "Compréhension de parchemin", ROGUE = "Crochetage" },
+        "Désenchanter",
+    },
 }
 ```
 
-Utilisez les noms des sorts dans la langue de votre client. Chaque ligne a son propre raccourci. Une ligne peut contenir un seul sort, ou une liste de sorts par classe (`MAGE`, `ROGUE`, `PRIEST`…).
+DeM choisit automatiquement les noms selon la langue de votre jeu (anglais ou français). Chaque ligne a son propre raccourci. Une ligne peut contenir un seul sort, ou une liste de sorts par classe (`MAGE`, `ROGUE`, `PRIEST`…). Pour une autre langue, ajoutez un bloc (par exemple `deDE`) avec les noms des sorts de votre client ; sinon DeM utilise les noms anglais.
 
 ## Commandes
 

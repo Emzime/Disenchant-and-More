@@ -1,18 +1,35 @@
 -- DeM: one key per spell, no macro, no action bar.
 -- Hover an item in your bags (or in the trade window) and press:
 --   * key 1 -> class spell on the item:
---              Mage  = Scroll Comprehension
+--              Mage  = Comprehend Scroll
 --              Rogue = Pick Lock (for lockboxes)
 --   * key 2 -> Disenchant on the item (profession, any class)
 -- No modifier detection: works with mice that turn Shift+Numpad0 into Insert.
 
--- Spell names in the client language (one secure button and one binding each).
+-- Spell names per client language (one secure button and one binding each).
 -- An entry can be a plain spell name, or a table of spells by class
--- (class file names: MAGE, ROGUE, ...).
-local SPELLS = {
-    { MAGE = "Compréhension de parchemin", ROGUE = "Crochetage" },
-    "Désenchanter",
+-- (class file names: MAGE, ROGUE, ...). Add your language if it is missing.
+local SPELLS_BY_LOCALE = {
+    enUS = {
+        { MAGE = "Comprehend Scroll", ROGUE = "Pick Lock" },
+        "Disenchant",
+    },
+    frFR = {
+        { MAGE = "Compréhension de parchemin", ROGUE = "Crochetage" },
+        "Désenchanter",
+    },
 }
+SPELLS_BY_LOCALE.enGB = SPELLS_BY_LOCALE.enUS
+
+local LOCALE = GetLocale and GetLocale() or "enUS"
+local SPELLS = SPELLS_BY_LOCALE[LOCALE] or SPELLS_BY_LOCALE.enUS
+
+-- Interface texts
+local TEXTS = {
+    enUS = { hovered = " on hovered item", combat = "not possible in combat" },
+    frFR = { hovered = " sur l'objet survolé", combat = "impossible en combat" },
+}
+local T = TEXTS[LOCALE] or TEXTS.enUS
 
 -- Returns the spell of entry i for the player's class, or nil
 local function GetSpell(i)
@@ -37,7 +54,7 @@ end
 -- Keybinding menu labels
 BINDING_HEADER_DEM = "DeM"
 for i in ipairs(SPELLS) do
-    _G["BINDING_NAME_CLICK DeMKey" .. i .. ":LeftButton"] = GetSpellLabel(i) .. " sur l'objet survolé"
+    _G["BINDING_NAME_CLICK DeMKey" .. i .. ":LeftButton"] = GetSpellLabel(i) .. T.hovered
 end
 
 local debug = false
@@ -137,7 +154,7 @@ end
 -- Binds the given keys in order: 1st key -> entry 1, 2nd -> entry 2
 local function BindKeys(keys)
     if InCombatLockdown() then
-        print("|cff33ff99DeM:|r impossible en combat")
+        print("|cff33ff99DeM:|r " .. T.combat)
         return
     end
     local report = {}
