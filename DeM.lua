@@ -1,4 +1,4 @@
--- DeM v4: one key per spell, no macro, no action bar.
+-- DeM: one key per spell, no macro, no action bar.
 -- Hover an item in your bags (or in the trade window) and press:
 --   * key 1 -> class spell on the item:
 --              Mage  = Scroll Comprehension
