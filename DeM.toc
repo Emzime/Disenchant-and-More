@@ -1,7 +1,7 @@
 ## Interface: 16001
 ## Title: DeM - Disenchant & More
-## Notes: Cast Disenchant / Scroll Comprehension on the hovered bag item with two key bindings
-## Notes-frFR: Désenchanter / Compréhension de parchemin sur l'objet survolé, avec deux raccourcis
+## Notes: Class spell (Scroll Comprehension for mages, Pick Lock for rogues) and Disenchant on the hovered bag item, one key each
+## Notes-frFR: Sort de classe (Compréhension de parchemin pour les mages, Crochetage pour les voleurs) et Désenchanter sur l'objet survolé, un raccourci chacun
 ## Author: Emzime
 ## Version: @project-version@
 ## X-Website: https://github.com/Emzime/Disenchant-and-More

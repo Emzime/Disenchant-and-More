@@ -1,9 +1,8 @@
 # DeM — Disenchant & More
-![How DeM works](https://raw.githubusercontent.com/Emzime/Disenchant-and-More/main/DeM-how-it-works.png)
 
 **English** | [Français](#français)
 
-**DeM** (*Disenchant & More*) is a small World of Warcraft **Forever** addon: hover an item in your bags and press a key to cast **Scroll Comprehension** (*Compréhension de parchemin*) or **Disenchant** (*Désenchanter*) on it.
+**DeM** (*Disenchant & More*) is a small World of Warcraft **Forever** addon: hover an item in your bags and press a key to use your **class spell** on it — **Scroll Comprehension** (*Compréhension de parchemin*) for mages, **Pick Lock** (*Crochetage*) for rogues — or to **Disenchant** (*Désenchanter*) it.
 
 ## Why?
 
@@ -28,16 +27,18 @@ DeM avoids all of this: no macro, no action bar. Each spell has **its own key bi
 Bind the two actions, either:
 
 - **In the menu:** `Esc` → *Options* → *Keybindings* → *Add-ons*:
-  - *Compréhension de parchemin sur l'objet survolé*
+  - the first action is your class spell: *Compréhension de parchemin sur l'objet survolé* on a mage, *Crochetage sur l'objet survolé* on a rogue
   - *Désenchanter sur l'objet survolé*
 - **Or with a command:**
   ```
   /dem bind KEY1 KEY2
   ```
-  `KEY1` casts Scroll Comprehension, `KEY2` casts Disenchant. Example for a mouse button sending Numpad 0 (and Insert with Shift):
+  `KEY1` casts your class spell (Scroll Comprehension or Pick Lock), `KEY2` casts Disenchant. Example for a mouse button sending Numpad 0 (and Insert with Shift):
   ```
   /dem bind NUMPAD0 INSERT
   ```
+
+The same key works for every character: DeM picks the spell from your class when you press it. On a class without a class spell, key 1 does nothing.
 
 Not sure what your mouse button sends? Type `/dem` to toggle debug mode: every key you press is printed in the chat. Type `/dem` again to turn it off.
 
@@ -45,23 +46,27 @@ Not sure what your mouse button sends? Type `/dem` to toggle debug mode: every k
 
 Hover an item in your bags (default bags, ElvUI bags…) and press the key. Out of combat only.
 
+**Pick Lock for another player:** open a trade window; the other player puts the lockbox in the *Will not be traded* slot. Hover that slot and press key 1.
+
 ## Changing the spells
 
 The spells are defined at the top of `DeM.lua`:
 
 ```lua
-local SPELL_1 = "Compréhension de parchemin"
-local SPELL_2 = "Désenchanter"
+local SPELLS = {
+    { MAGE = "Compréhension de parchemin", ROGUE = "Crochetage" },
+    "Désenchanter",
+}
 ```
 
-Use the spell names of your client language.
+Use the spell names of your client language. Each line gets its own key binding. A line can be a single spell, or a list of spells by class (`MAGE`, `ROGUE`, `PRIEST`…).
 
 ## Commands
 
 | Command | Effect |
 |---|---|
 | `/dem` | Toggle debug messages (shows pressed keys and actions) |
-| `/dem bind K1 K2` | Bind `K1` to spell 1 and `K2` to spell 2 |
+| `/dem bind K1 K2` | Bind `K1` to the class spell and `K2` to Disenchant |
 
 ---
 
@@ -69,7 +74,7 @@ Use the spell names of your client language.
 
 [English](#dem--disenchant--more) | **Français**
 
-**DeM** (*Disenchant & More*) est un petit addon pour World of Warcraft **Forever** : survolez un objet dans vos sacs et appuyez sur une touche pour lancer **Compréhension de parchemin** ou **Désenchanter** dessus.
+**DeM** (*Disenchant & More*) est un petit addon pour World of Warcraft **Forever** : survolez un objet dans vos sacs et appuyez sur une touche pour utiliser votre **sort de classe** dessus (**Compréhension de parchemin** pour les mages, **Crochetage** pour les voleurs) ou pour le **désenchanter**.
 
 ## Pourquoi ?
 
@@ -94,16 +99,18 @@ DeM contourne tout ça : ni macro, ni barre d'action. Chaque sort a **son propre
 Associez les deux actions :
 
 - **Dans le menu :** `Échap` → *Options* → *Raccourcis clavier* → *Add-ons* :
-  - *Compréhension de parchemin sur l'objet survolé*
+  - la première action est votre sort de classe : *Compréhension de parchemin sur l'objet survolé* sur un mage, *Crochetage sur l'objet survolé* sur un voleur
   - *Désenchanter sur l'objet survolé*
 - **Ou avec une commande :**
   ```
   /dem bind TOUCHE1 TOUCHE2
   ```
-  `TOUCHE1` lance Compréhension de parchemin, `TOUCHE2` lance Désenchanter. Exemple pour un bouton de souris qui envoie 0 du pavé numérique (et Inser avec Shift) :
+  `TOUCHE1` lance votre sort de classe (Compréhension de parchemin ou Crochetage), `TOUCHE2` lance Désenchanter. Exemple pour un bouton de souris qui envoie 0 du pavé numérique (et Inser avec Shift) :
   ```
   /dem bind NUMPAD0 INSERT
   ```
+
+La même touche fonctionne sur tous vos personnages : DeM choisit le sort selon votre classe au moment où vous appuyez. Sur une classe sans sort de classe, la touche 1 ne fait rien.
 
 Vous ne savez pas ce qu'envoie votre bouton de souris ? Tapez `/dem` pour activer le mode diagnostic : chaque touche pressée s'affiche dans le chat. Retapez `/dem` pour le couper.
 
@@ -111,20 +118,24 @@ Vous ne savez pas ce qu'envoie votre bouton de souris ? Tapez `/dem` pour active
 
 Survolez un objet dans vos sacs (sacs par défaut, sacs ElvUI…) et appuyez sur la touche. Hors combat uniquement.
 
+**Crochetage pour un autre joueur :** ouvrez une fenêtre d'échange ; l'autre joueur place le coffret dans la case *Ne sera pas échangé*. Survolez cette case et appuyez sur la touche 1.
+
 ## Changer les sorts
 
 Les sorts sont définis en haut de `DeM.lua` :
 
 ```lua
-local SPELL_1 = "Compréhension de parchemin"
-local SPELL_2 = "Désenchanter"
+local SPELLS = {
+    { MAGE = "Compréhension de parchemin", ROGUE = "Crochetage" },
+    "Désenchanter",
+}
 ```
 
-Utilisez les noms des sorts dans la langue de votre client.
+Utilisez les noms des sorts dans la langue de votre client. Chaque ligne a son propre raccourci. Une ligne peut contenir un seul sort, ou une liste de sorts par classe (`MAGE`, `ROGUE`, `PRIEST`…).
 
 ## Commandes
 
 | Commande | Effet |
 |---|---|
 | `/dem` | Active/désactive les messages de diagnostic (touches pressées et actions) |
-| `/dem bind T1 T2` | Associe `T1` au sort 1 et `T2` au sort 2 |
+| `/dem bind T1 T2` | Associe `T1` au sort de classe et `T2` à Désenchanter |
